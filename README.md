@@ -18,6 +18,6 @@ Izmeni fajl na GitHubu (ili pošalji izmenu na granu `main`). Server na svakih 5
 
 ## Kako radi postavljanje
 
-- Na serveru (nalog `in`) skripta `~/bin/deploy-poi.sh` povlači repo u `~/poi-repo` i kopira ga u `~/poi.in.co.rs`.
+- Na serveru (nalog `in`) skripta `~/bin/deploy-poi.sh` povlači repo u `~/poi-repo` i kopira ga u `~/public_html/poi.in.co.rs`.
 - Pokreće je cron na 5 minuta; dnevnik je u `~/poi-deploy.log`.
 - Server čita repo preko deploy ključa „cPanel server (poi.in.co.rs, samo čitanje)” u Settings → Deploy keys. Ključ može samo da čita.
