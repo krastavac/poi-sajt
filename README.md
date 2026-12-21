@@ -4,7 +4,7 @@ Sajt za [poi.in.co.rs](https://poi.in.co.rs). Obična HTML/CSS/JS stranica, form
 
 ## Kako se menja sajt
 
-Izmeni fajl na GitHubu (ili pošalji izmenu na granu `main`). GitHub Action **Postavljanje na poi.in.co.rs** za minut-dva sam prebaci fajlove na server.
+Izmeni fajl na GitHubu (ili pošalji izmenu na granu `main`). Server na svakih 5 minuta proveri repo i, ako ima nečeg novog, postavi sajt. Izmena je na sajtu najkasnije za 5 minuta.
 
 ## Fajlovi
 
@@ -13,13 +13,11 @@ Izmeni fajl na GitHubu (ili pošalji izmenu na granu `main`). GitHub Action **Po
 | `index.html` | cela stranica |
 | `css/style.css` | izgled; boje i fontovi su na vrhu kao promenljive |
 | `js/main.js` | meni na telefonu, animacije, slanje formulara |
-| `send.php` | prima prijave, šalje ih na mejl i upisuje u `prijave.csv` na serveru |
+| `send.php` | prima prijave, šalje ih na netamobg@gmail.com i upisuje u `prijave.csv` na serveru |
 | `.htaccess` | zabranjuje javni pristup fajlu `prijave.csv` |
 
-## Podešavanje (jednom)
+## Kako radi postavljanje
 
-U repou, Settings → Secrets and variables → Actions, tri tajne:
-
-- `FTP_SERVER` – adresa servera
-- `FTP_USERNAME` – FTP nalog zaključan na folder poddomena
-- `FTP_PASSWORD` – lozinka tog naloga
+- Na serveru (nalog `in`) skripta `~/bin/deploy-poi.sh` povlači repo u `~/poi-repo` i kopira ga u `~/poi.in.co.rs`.
+- Pokreće je cron na 5 minuta; dnevnik je u `~/poi-deploy.log`.
+- Server čita repo preko deploy ključa „cPanel server (poi.in.co.rs, samo čitanje)” u Settings → Deploy keys. Ključ može samo da čita.
