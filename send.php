@@ -1,7 +1,7 @@
 <?php
 // Prima prijave sa sajta, šalje ih mejlom i upisuje u prijave.csv.
 $TO = 'netamobg@gmail.com';       // adresa na koju stižu prijave
-$FROM = 'noreply@poi.in.co.rs';   // pošiljalac sa domena sajta, da mejl ne završi u spamu
+$FROM = 'noreply@in.co.rs';       // pošiljalac sa domena koji ima SPF zapis za ovaj server (inače Gmail odbija poruku)
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -40,6 +40,6 @@ if ($fh) { fputcsv($fh, $row); fclose($fh); }
 $headers = "Content-Type: text/plain; charset=utf-8\r\nFrom: POI sajt <{$FROM}>";
 $kontakt = trim((string)($_POST['kontakt'] ?? ''));
 if (filter_var($kontakt, FILTER_VALIDATE_EMAIL)) { $headers .= "\r\nReply-To: {$kontakt}"; }
-$sent = mail($TO, '=?UTF-8?B?' . base64_encode("POI: $subject") . '?=', $body, $headers);
+$sent = mail($TO, '=?UTF-8?B?' . base64_encode("POI: $subject") . '?=', $body, $headers, '-f' . $FROM);
 
 echo json_encode(['ok' => (bool)$sent || (bool)$fh]);
